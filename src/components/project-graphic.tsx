@@ -56,7 +56,8 @@ const patterns = [
 ];
 
 export function ProjectGraphic({ index }: { index: number }) {
-  const pattern = patterns[index % patterns.length];
+  const patternIndex = index % patterns.length;
+  const pattern = patterns[patternIndex];
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-surface">
@@ -101,7 +102,7 @@ export function ProjectGraphic({ index }: { index: number }) {
         ))}
       </svg>
       <span className="absolute bottom-3 right-4 font-mono text-[11px] tracking-[0.1em] text-graphite">
-        {String(index + 1).padStart(2, "0")} / 03
+        {String(patternIndex + 1).padStart(2, "0")} / {String(patterns.length).padStart(2, "0")}
       </span>
     </div>
   );

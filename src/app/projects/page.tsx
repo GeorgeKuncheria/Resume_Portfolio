@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ProjectGraphic } from "@/components/project-graphic";
 
 export const metadata: Metadata = {
   title: "Projects — George Chempumthara",
   description:
-    "Selected AI and full-stack projects by George Chempumthara, including multimodal sentiment analysis, RAG systems, and generative image tooling.",
+    "Selected AI and full-stack projects by George Chempumthara, including multimodal sentiment analysis, RAG systems, distributed model training, and generative image tooling.",
 };
 
 const projects = [
   {
     name: "Multimodal AI Video Sentiment SaaS",
+    image: "/projects/sentiment-analysis.png",
     period: "February 2026 — March 2026",
     stack: ["PyTorch", "BERT", "AWS SageMaker", "S3", "Next.js"],
     bullets: [
@@ -21,6 +23,7 @@ const projects = [
   },
   {
     name: "RAG-based Clinical Query Assistant",
+    image: "/projects/medical-chatbot.png",
     period: "May 2025 — June 2025",
     stack: ["LangChain", "OpenAI", "Pinecone", "AWS"],
     bullets: [
@@ -31,6 +34,7 @@ const projects = [
   },
   {
     name: "AI-Powered Image Extension Platform",
+    image: "/projects/imaginify.png",
     period: "July 2024 — August 2024",
     stack: ["Next.js 14", "Cloudinary AI", "Stripe", "MongoDB"],
     bullets: [
@@ -38,6 +42,18 @@ const projects = [
       "Optimized the core AI interface by embedding Cloudinary generative APIs alongside custom Server Actions, driving sub-2-second processing times and slashing client-side latency by 30%.",
     ],
     href: "https://github.com/GeorgeKuncheria/Imaginify",
+  },
+  {
+    name: "Histopathologic Cancer Detection with Multi-GPU Training",
+    image: null,
+    period: "February 2026",
+    stack: ["PyTorch", "DDP / FSDP", "Multiprocessing", "CUDA"],
+    bullets: [
+      "Engineered a distributed training pipeline for a custom CNN classifying 287K+ histopathologic image patches (Oral Squamous Cell Carcinoma vs. Normal), benchmarking PyTorch Distributed Data Parallel (DDP) against Fully Sharded Data Parallel (FSDP) across 1-4 Tesla P100 GPUs.",
+      "Achieved a 3.7x training speedup (51.5 to 13.8 minutes) scaling DDP from 1 to 4 GPUs, while quantifying a 1-2% generalization gap introduced by the resulting increase in effective batch size.",
+      "Accelerated CPU-bound preprocessing by benchmarking Python multiprocessing, Dask, and Joblib, selecting a Pool-based approach that outperformed both alternatives by reducing scheduler overhead.",
+    ],
+    href: "https://github.com/GeorgeKuncheria/Histapathologic_Cancer_Detection_With_MultiGPU",
   },
 ];
 
@@ -117,7 +133,19 @@ export default function ProjectsPage() {
               </a>
             </div>
 
-            <ProjectGraphic index={i} />
+            {project.image ? (
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-surface">
+                <Image
+                  src={project.image}
+                  alt={`Screenshot of ${project.name}`}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <ProjectGraphic index={i} />
+            )}
           </article>
         ))}
       </div>
