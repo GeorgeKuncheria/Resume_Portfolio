@@ -55,6 +55,18 @@ const projects = [
     ],
     href: "https://github.com/GeorgeKuncheria/Histapathologic_Cancer_Detection_With_MultiGPU",
   },
+  {
+    name: "G_GPT — Agentic AI Chatbot",
+    image: "/projects/g_gpt.png",
+    period: "September 2026",
+    stack: ["FastAPI", "LangGraph", "LangChain", "Gemini", "ChromaDB", "Docker"],
+    bullets: [
+      "Designed a tool-using conversational agent with LangGraph and LangChain over Google Gemini, orchestrating web search (Tavily), calculator, long-term memory, and RAG tools through a stateful graph with SQLite-backed checkpointing.",
+      "Built a document-grounded RAG pipeline that ingests PDF, DOCX, TXT, MD, PY, and CSV uploads, chunking and embedding them into a per-conversation ChromaDB vector store for scoped retrieval.",
+      "Shipped a FastAPI backend with server-sent event token streaming and a Jinja2 web UI, and containerized it with Docker for CI/CD deployment to AWS via GitHub Actions, ECR, and EC2.",
+    ],
+    href: "https://github.com/GeorgeKuncheria/G_GPT",
+  },
 ];
 
 export default function ProjectsPage() {
